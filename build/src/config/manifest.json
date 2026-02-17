@@ -1,0 +1,9 @@
+{
+	"config_root": "/",
+	"db_path": "faas.db",
+	"db_type": "sqlite3",
+	"manifest_dir": "manifests",
+	"name": "FaaS-Operator",
+	"port": ":8080",
+	"version": "0.8.3"
+}

@@ -1,0 +1,11 @@
+FROM golang:1.23-alpine3.22
+
+WORKDIR /build
+
+COPY src src
+COPY go.mod go.mod
+COPY go.sum go.sum
+
+RUN apk add --update gcc musl-dev
+RUN mkdir -p bin && go mod tidy
+RUN env GOOS=linux GOARCH=amd64 CGO_ENABLED=1 go build -tags "linux" -ldflags "-s -w -buildid=" -trimpath -o bin/faas-operator src/main.go

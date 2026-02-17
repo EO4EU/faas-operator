@@ -1,0 +1,5 @@
+_legacy/
+legacy/
+build/bin
+build/tests
+.lockfiles
